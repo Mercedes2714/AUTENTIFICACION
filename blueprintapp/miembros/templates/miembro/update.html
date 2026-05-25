@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Miembro{% endblock %}
+
+{% block content %}
+<div class="card col-md-6 mx-auto">
+    <div class="card-header bg-warning">
+        <h4 class="mb-0">✏️ Editar Miembro</h4>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Nombre:</label>
+                <input type="text" name="nombre" class="form-control" 
+                       value="{{ miembro.nombre }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Correo:</label>
+                <input type="email" name="email" class="form-control" 
+                       value="{{ miembro.email }}" required>
+            </div>
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-warning">Actualizar</button>
+                <a href="{{ url_for('bp_miembro.index') }}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

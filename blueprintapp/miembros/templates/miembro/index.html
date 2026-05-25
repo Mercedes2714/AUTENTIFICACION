@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Listado de Miembros{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>👥 Listado de Miembros</h1>
+    <a href="{{ url_for('bp_miembro.create') }}" class="btn btn-primary">+ Nuevo miembro</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        {% if miembro %}
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in miembro %}
+                <tr>
+                    <td>{{ item.nombre }}</td>
+                    <td>{{ item.email }}</td>
+                    <td>
+                        <a href="{{ url_for('bp_miembro.update', id=item.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                        <form action="{{ url_for('bp_miembro.delete', id=item.id) }}" method="POST" class="d-inline" 
+                              onsubmit="return confirm('¿Eliminar este miembro?')">
+                            <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No hay miembros registrados.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

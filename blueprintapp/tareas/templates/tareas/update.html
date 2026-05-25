@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Tarea{% endblock %}
+
+{% block content %}
+<div class="card col-md-6 mx-auto">
+    <div class="card-header bg-warning">
+        <h4 class="mb-0">✏️ Editar Tarea</h4>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Descripción:</label>
+                <input type="text" name="descripcion" class="form-control" 
+                       value="{{ tarea.descripcion }}" required>
+            </div>
+            <div class="mb-3 form-check">
+                <input type="checkbox" name="completado" class="form-check-input" 
+                       id="completado" {% if tarea.completado %}checked{% endif %}>
+                <label class="form-check-label" for="completado">Completado</label>
+            </div>
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-warning">Actualizar</button>
+                <a href="{{ url_for('bp_tarea.index') }}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
