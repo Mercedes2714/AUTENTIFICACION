@@ -1,4 +1,5 @@
 from flask import request, render_template, redirect, url_for, Blueprint, flash
+from flask_login import login_required, current_user
 
 from blueprintapp.app import db
 from blueprintapp.miembros.models import Miembro
@@ -6,11 +7,13 @@ from blueprintapp.miembros.models import Miembro
 bp_miembro = Blueprint('bp_miembro', __name__, template_folder='templates')
 
 @bp_miembro.route("/")
+@login_required 
 def index():
     miembros = Miembro.query.all()
     return render_template('miembro/index.html', miembro=miembros)
 
 @bp_miembro.route("/create", methods=['GET', 'POST'])
+@login_required 
 def create():
     if request.method == 'GET':
         return render_template('miembro/create.html')

@@ -1,5 +1,6 @@
 # Librerias a usar en el modulo
 from flask import request,render_template,redirect,url_for,Blueprint, flash
+from flask_login import login_required, current_user
 
 # Referencia a la base de datos
 from blueprintapp.app import db
@@ -9,6 +10,7 @@ from blueprintapp.tareas.models import Tarea
 bp_tarea = Blueprint('bp_tarea',__name__,template_folder='templates')
 
 @bp_tarea.route("/")
+@login_required  
 def index():
     tareas = Tarea.query.all()
     return render_template('tareas/index.html',tareas=tareas)
